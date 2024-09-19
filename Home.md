@@ -5,18 +5,36 @@
 ```bash
 .
 ├── README.md
-├── package.json
-├── package-lock.json
 ├── dist/
+├── node_modules/
 ├── src/
-│   ├── app.ts
+│   ├── controllers/
+│   │   └── user.ts
+│   ├── middle/
+│   │   └── auth.ts
+│   ├── models/
+│   │   ├── allowuser.ts
+│   │   ├── dog.ts
+│   │   ├── model.ts
+│   │   └── user.ts
 │   ├── routes/
 │   │    └── user.ts
-│   ├── controllers/
-│       └── user.ts
+│   ├── test/
+│   │   ├── dog.ts
+│   │   └── user.ts
+│   ├── utils/
+│   │   ├── dynamodb.ts
+│   │   ├── env.ts
+│   │   └── firebase.ts
+│   ├── app.ts
+│   └── type.ts
 │
-├── tsconfig.json
-└── npm.sh
+├── .gitignore
+├── .sh
+├── dockerfile
+├── package.json
+├── package-lock.json
+└── tsconfig.json
 ```
 
 ### routes
@@ -31,28 +49,20 @@ routes に対応するファイルを作成する
 
 ## 使用できるコマンド
 
-### 本番用
-
 - サーバーの起動
 
 ```bash
-./npm.sh start
+  npm start
 ```
 
 - コードのビルド(JavaScript に変換)
 
 ```bash
-./npm.sh build
-```
-
-### 開発用
-
-- サーバーの起動
-
-```bash
-./npm.sh start dev
+  npm run build
 ```
 
 - コードのテスト
 
-> 内容はまだ決めてない
+```bash
+npm test
+```
