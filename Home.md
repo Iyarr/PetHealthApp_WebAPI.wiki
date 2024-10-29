@@ -4,7 +4,7 @@ API を開発するためのリポジトリ
 
 ## 目次
 
-- [API 設計](API.md)
-- [プロジェクト構成](Folders.md)
-- [テスト](test.md)
-- [DB モデル](models.md)
+- [API 設計](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API)
+- [プロジェクト構成](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/Folders)
+- [テスト](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/Test)
+- [DB モデル](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/Models)
