@@ -109,6 +109,53 @@
 
 レスポンス:200
 
+## UserDogs
+
+### POST /userdog
+
+リクエスト:
+
+```json
+{
+  "dogId": "dog_id"
+}
+```
+
+レスポンス:201
+
+### GET /userdogs
+
+アクセスを許可された犬の一覧の情報を取得する
+
+リクエスト：特になし
+
+レスポンス:200
+
+```json
+{
+  "dogs": [
+    {
+      "name": "Pochi",
+      "gender": "male",
+      "size": "small",
+      "hostId": "user_id"
+    },
+    {
+      "name": "Taro",
+      "gender": "female",
+      "size": "large",
+      "hostId": "user_id"
+    }
+  ]
+}
+```
+
+### DELETE /userdog/:id
+
+リクエスト：特になし
+
+レスポンス:200
+
 ## ステータスコードリスト
 
 - **200 OK**: 正常に処理されました

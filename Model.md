@@ -6,6 +6,10 @@
 
 DB への操作をモデルで実装する
 
+- **PK**: Primary Key
+- **SK**: Sort Key
+- **GSI**: Global Secondary Index
+
 ## モデルの実装
 
 今回は AWS の DynamoDB を使用する
@@ -13,8 +17,42 @@ DB への操作をモデルで実装する
 
 - Users テーブル
 - Dogs テーブル
-- AllowUsers テーブル
+- UserDogs テーブル
+- Notifications テーブル(できるかも？)
 
 ## Users
 
 ユーザー情報を管理するテーブル
+
+| Attribute Name | Key Type | Type   | GSI |
+| -------------- | -------- | ------ | --- |
+| uid            | PK       | String | -   |
+| name           | -        | String | -   |
+| email          | -        | String | -   |
+| password       | -        | String | -   |
+| created_at     | -        | String | -   |
+| updated_at     | -        | String | -   |
+
+## Dogs
+
+犬の情報を管理するテーブル
+
+| Attribute Name | Key Type        | Type   | GSI         |
+| -------------- | --------------- | ------ | ----------- |
+| id             | PK              | String | -           |
+| name           | -               | String | -           |
+| size           | -               | String | -           |
+| gender         | -               | String | -           |
+| hostId         | PK(hostIdindex) | String | hostIdindex |
+| created_at     | -               | String | -           |
+| updated_at     | -               | String | -           |
+
+## UserDogs
+
+ユーザーごとにアクセスを許可された犬の情報を管理するテーブル
+
+| Attribute Name | Key Type          | Type   | GSI        |
+| -------------- | ----------------- | ------ | ---------- |
+| uid            | PK                | String | -          |
+| dogId          | SK,PK(dogIdIndex) | String | dogIdIndex |
+| created_at     | -                 | String | -          |
