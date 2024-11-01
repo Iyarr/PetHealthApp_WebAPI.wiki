@@ -5,62 +5,15 @@
 - User ID は、Firebase Authentication の UID を使用する
 - Firebase Authentication の UID は Token をデコードして取得する
 
-## user
-
-### GET /user
-
-リクエスト：特になし
-
-レスポンス:200
-
-```json
-{
-  "id": "alice#0000",
-  "name": "Alice",
-  "email": "alice@google.com"
-}
-```
-
-### POST /user
-
-リクエスト:
-
-```json
-{
-  "id": "alice#0000",
-  "name": "Alice",
-  "email": "alice@google.com"
-}
-```
-
-レスポンス:201
-
-### PUT /user
-
-リクエスト:
-
-```json
-{
-  "name": "alice#0001",
-  "email": "Alice"
-}
-```
-
-レスポンス:200
-
-### DELETE /user
-
-リクエスト：特になし
-
-レスポンス:200
-
 ## dog
 
 ### GET /dog/:id
 
-リクエスト：特になし
+ユーザーが所有する犬の情報を取得する
 
-レスポンス:200
+**リクエスト**：特になし
+
+**レスポンス**:200
 
 ```json
 {
@@ -68,68 +21,75 @@
   "name": "Pochi",
   "gender": "male",
   "size": "small",
-  "hostId": "user_id"
+  "hostUid": "user_id"
 }
 ```
 
 ### POST /dog
 
-リクエスト:
+犬を登録する
+
+**リクエスト**:
 
 ```json
 {
   "id": "1",
   "name": "Pochi",
   "gender": "male",
-  "size": "small",
-  "hostId": "user_id"
+  "size": "small"
 }
 ```
 
-レスポンス:201
+**レスポンス**:201
 
 ### PUT /dog/:id
 
-リクエスト:
+ユーザーが所有する犬の情報を更新する
+
+**リクエスト**:
 
 ```json
 {
   "name": "Pochi",
   "gender": "male",
-  "size": "small",
-  "hostId": "user_id"
+  "size": "small"
 }
 ```
 
-レスポンス:200
+**レスポンス**:200
 
 ### DELETE /dog/:id
 
-リクエスト：特になし
+ユーザーが所有する犬の情報を削除する
 
-レスポンス:200
+**リクエスト**：特になし
+
+**レスポンス**:200
 
 ## UserDogs
 
 ### POST /userdog
 
-リクエスト:
+ほかのユーザーに自分の所有する犬の情報を取得する権限を与える
+
+**リクエスト**:
 
 ```json
 {
+  "uid": "user_id",
   "dogId": "dog_id"
 }
 ```
 
-レスポンス:201
+**レスポンス**:201
 
 ### GET /userdogs
 
-アクセスを許可された犬の一覧の情報を取得する
+アクセスを許可された犬の情報の一覧を取得する
 
-リクエスト：特になし
+**リクエスト**：特になし
 
-レスポンス:200
+**レスポンス**:200
 
 ```json
 {
@@ -138,13 +98,13 @@
       "name": "Pochi",
       "gender": "male",
       "size": "small",
-      "hostId": "user_id"
+      "hostUid": "user_id"
     },
     {
       "name": "Taro",
       "gender": "female",
       "size": "large",
-      "hostId": "user_id"
+      "hostUid": "user_id"
     }
   ]
 }
@@ -152,25 +112,27 @@
 
 ### DELETE /userdog/:id
 
-リクエスト：特になし
+自ユーザーが許可した犬のアクセス権限を削除する
 
-レスポンス:200
+**リクエスト**：特になし
+
+**レスポンス**:200
 
 ## ステータスコードリスト
 
 - **200 OK**: 正常に処理されました
 - **201 Created**: 正常に作成されました
-- **400 Bad Request**: リクエストが不正です
+- **400 Bad Request**: **リクエスト**が不正です
 - **401 Unauthorized**: 認証が必要です
 - **403 Forbidden**: アクセスが禁止されています
 - **404 Not Found**: 指定されたデータが見つかりませんでした
 - **409 Conflict**: 競合が発生しました
 
-## リクエストヘッダー
+## **リクエスト**ヘッダー
 
 - **Content-Type**: application/json
 - **Authorization**: Bearer {token}
 
-## レスポンスヘッダー
+## **レスポンス**ヘッダー
 
 - **Content-Type**: application/json

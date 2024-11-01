@@ -7,7 +7,7 @@
 DB への操作をモデルで実装する
 
 - **PK**: Primary Key
-- **SK**: Sort Key
+- **SK**: Sort Key(Range Key)
 - **GSI**: Global Secondary Index
 
 ## モデルの実装
@@ -15,7 +15,7 @@ DB への操作をモデルで実装する
 今回は AWS の DynamoDB を使用する
 作成するテーブルは以下の通り
 
-- Users テーブル
+- Users テーブル(削除予定)
 - Dogs テーブル
 - UserDogs テーブル
 - Notifications テーブル(できるかも？)
@@ -43,7 +43,7 @@ DB への操作をモデルで実装する
 | name           | -               | String | -           |
 | size           | -               | String | -           |
 | gender         | -               | String | -           |
-| hostId         | PK(hostIdindex) | String | hostIdindex |
+| hostUid        | PK(hostIdindex) | String | hostIdindex |
 | created_at     | -               | String | -           |
 | updated_at     | -               | String | -           |
 
@@ -55,4 +55,5 @@ DB への操作をモデルで実装する
 | -------------- | ----------------- | ------ | ---------- |
 | uid            | PK                | String | -          |
 | dogId          | SK,PK(dogIdIndex) | String | dogIdIndex |
+| ownerUid       | -                 | String | -          |
 | created_at     | -                 | String | -          |
