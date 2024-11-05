@@ -35,3 +35,7 @@ DynamoDB は、AWS が提供するフルマネージドな NoSQL データベー
 - RCU(読み込みキャパシティユニット)
 
 ### WCU, RCU とは？
+
+## GSI,LSI
+
+DynamoDB のデータに効率的にアクセスするための Dynamodb テーブルに設定するキーである GSI,LSI について書いておく
