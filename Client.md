@@ -61,7 +61,7 @@ Firebase Authentications で新しいユーザーアカウントを作成する
 ### わんちゃん一覧取得
 
 作成したユーザーまたはアクセス権限をもらった全てのワンちゃんの一覧を取得する
-API: [GET /dog](API.md#get-dogid)
+API: [GET /dog](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#get-dogid)
 
 - 入力:  認証トークン
 - 出力:  ワンちゃん一覧
