@@ -71,7 +71,7 @@ API: [GET /dog](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#get-dogid)
 ### わんちゃん情報取得
 
 自分が登録したわんちゃんの情報を取得する
-API: [GET /dog/:id](API.md#GET-/dog/:id)
+API: [GET /dog/:id](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#get-dogid)
 
 - 入力:  認証トークン、わんちゃん ID
 - 出力:  わんちゃん情報
@@ -79,7 +79,7 @@ API: [GET /dog/:id](API.md#GET-/dog/:id)
 ### わんちゃん情報更新
 
 自分が登録したわんちゃんの情報を更新する
-API: [PUT /dog](API.md#PUT-/dog)
+API: [PUT /dog](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#put-dogid)
 
 - 入力:  認証トークン、わんちゃん ID、新しいわんちゃん情報
 - 出力:  更新結果
@@ -88,7 +88,7 @@ API: [PUT /dog](API.md#PUT-/dog)
 
 既存のわんちゃんの情報を削除する
 共有設定も削除する
-API: [DELETE /dog/:id](API.md#DELETE-/dog/:id)
+API: [DELETE /dog/:id](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#delete-dogid)
 
 - 入力:  認証トークン、わんちゃん ID
 - 出力:  削除結果
@@ -123,7 +123,7 @@ API: [DELETE /dog/:id](API.md#DELETE-/dog/:id)
 ### わんちゃん情報登録
 
 新しいわんちゃんの基本情報を登録する
-API: [POST /dog](API.md#POST-/dog)
+API: [POST /dog](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#post-dog)
 
 - 入力:  認証トークン、わんちゃん ID、名前、性別、体重、写真データ
 - 出力:  登録結果
@@ -133,7 +133,7 @@ API: [POST /dog](API.md#POST-/dog)
 ### 共有設定登録
 
 わんちゃんの情報を共有するユーザーを登録する
-API: [POST /userdog](API.md#POST-/userdog)
+API: [POST /userdog](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#post-userdog)
 
 - 入力: 認証トークン、わんちゃん ID
 - 出力: 共有設定結果
@@ -141,7 +141,7 @@ API: [POST /userdog](API.md#POST-/userdog)
 ### 共有設定取得
 
 わんちゃんの情報を共有しているユーザーの一覧を表示する
-API: [GET /userdogs/:dog_id](API.md#GET-/userdogs/:dog_id)
+API: [GET /userdogs/:dog_id](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#get-userdogsdog_id)
 
 - 入力: 認証トークン、わんちゃん ID
 - 出力: 共有設定情報
@@ -149,7 +149,7 @@ API: [GET /userdogs/:dog_id](API.md#GET-/userdogs/:dog_id)
 ### 共有設定削除
 
 わんちゃんの情報を共有していたユーザーを削除する
-API: [DELETE /userdog/:dog_id/:uid](API.md#DELETE-/userdog/:dog_id/:uid)
+API: [DELETE /userdog/:dog_id/:uid](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#delete-userdogdog_iduid)
 
 - 入力: 認証トークン、わんちゃん ID、共有先 UID
 - 出力: 送信結果
@@ -160,7 +160,7 @@ API: [DELETE /userdog/:dog_id/:uid](API.md#DELETE-/userdog/:dog_id/:uid)
 
 機能:  わんちゃんの健康状態に関する通知の一覧を取得する
 通知の詳細にはわんちゃんの共有するための招待を表示させる
-API: [GET /notice](API.md#GET-/notice)
+API: [GET /notice](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#get-notice)
 
 - 入力: 認証トークン
 - 出力:  通知詳細情報一覧
@@ -170,6 +170,7 @@ API: [GET /notice](API.md#GET-/notice)
 ### 共有設定
 
 わんちゃんの共有するための招待を承認するかどうかを送信する
+API: [PUT /userdogs](https://github.com/Iyarr/PetHealthApp_WebAPI/wiki/API#put-userdogs)
 
-- 入力: 認証トークン、、わんちゃん ID、所有者の UID
-- 出力:  通知詳細情報
+- 入力: 認証トークン、わんちゃん ID、所有者の UID
+- 出力:  更新結果
