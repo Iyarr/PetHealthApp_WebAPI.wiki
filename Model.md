@@ -39,20 +39,9 @@ DB への操作をモデルで実装する
 
 | Attribute Name | Key Type          | Type   | GSI        |
 | -------------- | ----------------- | ------ | ---------- |
-| uid            | PK                | String | -          |
+| uid            | PK,PK(uidIndex)   | String | uidIndex   |
 | dogId          | SK,PK(dogIdIndex) | String | dogIdIndex |
 | ownerUid       | -                 | String | -          |
 | created_at     | -                 | String | -          |
 | is_accepted    | Boolean           | -      | -          |
-
-## Notifications
-
-通知情報を管理するテーブル
-
-| Attribute Name | Key Type | Type   | GSI |
-| -------------- | -------- | ------ | --- |
-| uid            | PK       | String | -   |
-| id             | SK       | String | -   |
-| title          | -        | String | -   |
-| message        | -        | String | -   |
-| created_at     | -        | String | -   |
+| is_answered    | Boolean           | -      | -          |

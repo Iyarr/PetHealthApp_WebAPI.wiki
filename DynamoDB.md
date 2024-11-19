@@ -39,3 +39,5 @@ DynamoDB は、AWS が提供するフルマネージドな NoSQL データベー
 ## GSI,LSI
 
 DynamoDB のデータに効率的にアクセスするための Dynamodb テーブルに設定するキーである GSI,LSI について書いておく
+
+## MEMO

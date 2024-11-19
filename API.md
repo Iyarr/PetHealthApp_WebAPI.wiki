@@ -19,11 +19,16 @@
 
 ```json
 {
-  "id": "1",
-  "name": "Pochi",
-  "gender": "male",
-  "size": "small",
-  "hostUid": "user_id"
+  "message": "OK",
+  "data": {
+    "dog": {
+      "id": "1",
+      "name": "Pochi",
+      "gender": "male",
+      "size": "small",
+      "hostUid": "user_id"
+    }
+  }
 }
 ```
 
@@ -37,20 +42,23 @@
 
 ```json
 {
-  "dogs": [
-    {
-      "name": "Pochi",
-      "gender": "male",
-      "size": "small",
-      "hostUid": "user_id"
-    },
-    {
-      "name": "Taro",
-      "gender": "female",
-      "size": "large",
-      "hostUid": "user_id"
-    }
-  ]
+  "message": "OK",
+  "data": {
+    "dogs": [
+      {
+        "name": "Pochi",
+        "gender": "male",
+        "size": "small",
+        "hostUid": "user_id"
+      },
+      {
+        "name": "Taro",
+        "gender": "female",
+        "size": "large",
+        "hostUid": "user_id"
+      }
+    ]
+  }
 }
 ```
 
@@ -62,7 +70,6 @@
 
 ```json
 {
-  "id": "1",
   "name": "Pochi",
   "gender": "male",
   "size": "small"
@@ -70,6 +77,15 @@
 ```
 
 **レスポンス**:201
+
+```json
+{
+  "message": "Created",
+  "data": {
+    "id": "1"
+  }
+}
+```
 
 ### PUT /dog/:id
 
@@ -87,13 +103,26 @@
 
 **レスポンス**:200
 
+```json
+{
+  "message": "OK"
+}
+```
+
 ### DELETE /dog/:id
 
 ユーザーが所有するわんちゃんを削除する
+UserDogs から関連するデータを削除する
 
 **リクエスト**：特になし
 
 **レスポンス**:200
+
+```json
+{
+  "message": "OK"
+}
+```
 
 ## UserDogs
 
@@ -115,7 +144,30 @@
 
 **レスポンス**:201
 
-### GET /userdogs/:dog_id
+```json
+{
+  "message": "Created"
+}
+```
+
+### GET /userdogs/dogs
+
+自ユーザーがアクセスできるわんちゃんの一覧を取得する
+
+**リクエスト**：特になし
+
+**レスポンス**:200
+
+```json
+{
+  "message": "OK",
+  "data": {
+    "dogs": ["dog_id1", "dog_id2"]
+  }
+}
+```
+
+### GET /userdogs/users/:dog_id
 
 わんちゃんの共有先ユーザーの一覧を取得する
 
@@ -125,11 +177,14 @@
 
 ```json
 {
-  "uids": ["user_id1", "user_id2"]
+  "message": "OK",
+  "data": {
+    "users": ["user_id1", "user_id2"]
+  }
 }
 ```
 
-### PUT /userdogs
+### PUT /userdogs/dog/:id/:uid
 
 他ユーザーからくる共有招待の返答を送信する
 関連する通知、共有の招待は削除する
@@ -138,21 +193,31 @@
 
 ```json
 {
-  "uid": "own_user_id",
-  "dogId": "dog_id",
   "is_accepted": true
 }
 ```
 
 **レスポンス**:200
 
+```json
+{
+  "message": "OK"
+}
+```
+
 ### DELETE /userdog/:dog_id/:uid
 
 わんちゃんの共有設定を削除する
 
-**リクエスト**：
+**リクエスト**:特になし
 
 **レスポンス**:200
+
+```json
+{
+  "message": "OK"
+}
+```
 
 ## Notifications
 
