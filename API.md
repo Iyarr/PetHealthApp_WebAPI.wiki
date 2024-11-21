@@ -236,6 +236,20 @@ UserDogs から関連するデータを削除する
 {}
 ```
 
+## Diaries
+
+### GET /diaries
+
+### GET /diaries/month
+
+### GET
+
+### POST /diary/:dogId/:date
+
+### PUT /diary/:dogId/:date
+
+### DELETE /diary/:dogId/:date
+
 ## ステータスコードリスト
 
 - **200 OK**: 正常に処理されました
