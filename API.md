@@ -246,6 +246,8 @@ UserDogs から関連するデータを削除する
 
 ### POST /diary/:dogId/:date
 
+リクエスト:
+
 ### PUT /diary/:dogId/:date
 
 ### DELETE /diary/:dogId/:date
