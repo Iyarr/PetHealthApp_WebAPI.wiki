@@ -233,24 +233,85 @@ UserDogs から関連するデータを削除する
 **レスポンス**:
 
 ```json
-{}
+{
+  "message": "OK",
+  "data": {
+    "notices": []
+  }
+}
 ```
 
 ## Diaries
 
 ### GET /diaries
 
-### GET /diaries/month
+**リクエスト**:
 
-### GET
+**レスポンス**:200
 
-### POST /diary/:dogId/:date
+```json
+{
+  "message": "OK",
+  "data": {
+    "diaries": []
+  }
+}
+```
 
-リクエスト:
+### GET /diaries/month/:year/:month
 
-### PUT /diary/:dogId/:date
+**リクエスト**:
 
-### DELETE /diary/:dogId/:date
+**レスポンス**:200
+
+```json
+{
+  "message": "OK",
+  "data": {
+    "diaries": []
+  }
+}
+```
+
+### POST /diary/dog/:dogId/date/:date
+
+**リクエスト**:
+
+```json
+{}
+```
+
+**レスポンス**:201
+
+```json
+{
+  "message": "Created"
+}
+```
+
+### PUT /diary/dog/:dogId/date/:date
+
+**リクエスト**:
+
+**レスポンス**:200
+
+```json
+{
+  "message": "OK"
+}
+```
+
+### DELETE /diary/dog/:dogId/date/:date
+
+**リクエスト**:
+
+**レスポンス**:200
+
+```json
+{
+  "message": "OK"
+}
+```
 
 ## ステータスコードリスト
 

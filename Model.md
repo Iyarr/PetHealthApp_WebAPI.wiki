@@ -30,8 +30,8 @@ DB への操作をモデルで実装する
 | size           | -               | String | -           |
 | gender         | -               | String | -           |
 | hostUid        | PK(hostIdindex) | String | hostIdindex |
-| created_at     | -               | String | -           |
-| updated_at     | -               | String | -           |
+| createdAt      | -               | String | -           |
+| updatedAt      | -               | String | -           |
 
 ## UserDogs
 
@@ -42,6 +42,38 @@ DB への操作をモデルで実装する
 | uid            | PK,PK(uidIndex)   | String | uidIndex   |
 | dogId          | SK,PK(dogIdIndex) | String | dogIdIndex |
 | ownerUid       | -                 | String | -          |
-| created_at     | -                 | String | -          |
-| is_accepted    | Boolean           | -      | -          |
-| is_answered    | Boolean           | -      | -          |
+| createdAt      | -                 | String | -          |
+| isAccepted     | Boolean           | -      | -          |
+| isAnswered     | Boolean           | -      | -          |
+
+## Diaries
+
+犬の日記を管理するテーブル
+
+| Attribute Name       | Key Type | Type   | GSI |
+| -------------------- | -------- | ------ | --- |
+| dogId                | PK       | String | -   |
+| date                 | SK       | String | -   |
+| itemId               | -        | String | -   |
+| itemSelectedOptionId | -        | String | -   |
+| createdUid           | -        | String | -   |
+
+## Items
+
+日記の健康情報の記入項目を管理するテーブル
+
+| Attribute Name | Key Type | Type   | GSI |
+| -------------- | -------- | ------ | --- |
+| id             | PK       | String | -   |
+| name           | -        | String | -   |
+
+## Options
+
+日記の健康情報の選択肢を管理するテーブル
+
+| Attribute Name | Key Type | Type   | GSI |
+| -------------- | -------- | ------ | --- |
+| itemId         | PK       | String | -   |
+| optionId       | SK       | String | -   |
+| name           | -        | String | -   |
+| level          | -        | Number | -   |
