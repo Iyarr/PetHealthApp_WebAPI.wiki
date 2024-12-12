@@ -33,6 +33,15 @@ DB への操作をモデルで実装する
 | createdAt      | -               | String | -           |
 | updatedAt      | -               | String | -           |
 
+## IDKeys
+
+ID の列数を管理するテーブル
+
+| Attribute Name | Key Type | Type   | GSI |
+| -------------- | -------- | ------ | --- |
+| tableName      | PK       | String | -   |
+| length         | -        | Number | -   |
+
 ## UserDogs
 
 ユーザーごとにアクセスを許可された犬の情報を管理するテーブル
@@ -48,15 +57,15 @@ DB への操作をモデルで実装する
 
 ## Diaries
 
-犬の日記を管理するテーブル
+日記を管理するテーブル
 
-| Attribute Name       | Key Type | Type   | GSI |
-| -------------------- | -------- | ------ | --- |
-| dogId                | PK       | String | -   |
-| date                 | SK       | String | -   |
-| itemId               | -        | String | -   |
-| itemSelectedOptionId | -        | String | -   |
-| createdUid           | -        | String | -   |
+| Attribute Name | Key Type          | Type         | GSI |
+| -------------- | ----------------- | ------------ | --- |
+| dogId          | PK,PK(dogIdIndex) | String       | -   |
+| date           | SK                | String       | -   |
+| memo           | -                 | String       | -   |
+| createdUid     | -                 | String       | -   |
+| ItemIds        | -                 | List(String) | -   |
 
 ## Items
 
@@ -64,7 +73,7 @@ DB への操作をモデルで実装する
 
 | Attribute Name | Key Type | Type   | GSI |
 | -------------- | -------- | ------ | --- |
-| id             | PK       | String | -   |
+| id             | PK       | Number | -   |
 | name           | -        | String | -   |
 
 ## Options
@@ -74,6 +83,6 @@ DB への操作をモデルで実装する
 | Attribute Name | Key Type | Type   | GSI |
 | -------------- | -------- | ------ | --- |
 | itemId         | PK       | String | -   |
-| optionId       | SK       | String | -   |
+| id             | SK       | Number | -   |
 | name           | -        | String | -   |
 | level          | -        | Number | -   |
