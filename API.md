@@ -325,10 +325,18 @@ UserDogs から関連するデータを削除する
 - **404 Not Found**: 指定されたデータが見つかりませんでした
 - **409 Conflict**: 競合が発生しました
 
+## API 呼びだし時の URL
+
+- **URL**: {url}:{port}/{apiPath}
+
 ## **リクエスト**ヘッダー
 
-- **Content-Type**: application/json
-- **Authorization**: Bearer {token}
+```json
+{
+  "Content-Type": "application/json",
+  "Authorization": "Bearer {token}"
+}
+```
 
 ## **レスポンス**ヘッダー
 

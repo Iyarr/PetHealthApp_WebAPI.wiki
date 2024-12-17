@@ -25,7 +25,7 @@ DB への操作をモデルで実装する
 
 | Attribute Name | Key Type        | Type   | GSI         |
 | -------------- | --------------- | ------ | ----------- |
-| id             | PK              | String | -           |
+| id             | PK              | Number | -           |
 | name           | -               | String | -           |
 | size           | -               | String | -           |
 | gender         | -               | String | -           |
@@ -49,7 +49,7 @@ ID の列数を管理するテーブル
 | Attribute Name | Key Type          | Type   | GSI        |
 | -------------- | ----------------- | ------ | ---------- |
 | uid            | PK,PK(uidIndex)   | String | uidIndex   |
-| dogId          | SK,PK(dogIdIndex) | String | dogIdIndex |
+| dogId          | SK,PK(dogIdIndex) | Number | dogIdIndex |
 | ownerUid       | -                 | String | -          |
 | createdAt      | -                 | String | -          |
 | isAccepted     | Boolean           | -      | -          |
@@ -59,30 +59,40 @@ ID の列数を管理するテーブル
 
 日記を管理するテーブル
 
-| Attribute Name | Key Type          | Type         | GSI |
-| -------------- | ----------------- | ------------ | --- |
-| dogId          | PK,PK(dogIdIndex) | String       | -   |
-| date           | SK                | String       | -   |
-| memo           | -                 | String       | -   |
-| createdUid     | -                 | String       | -   |
-| ItemIds        | -                 | List(String) | -   |
+| Attribute Name | Key Type          | Type   | GSI |
+| -------------- | ----------------- | ------ | --- |
+| dogId          | PK,PK(dogIdIndex) | Number | -   |
+| date           | SK                | String | -   |
+| memo           | -                 | String | -   |
+| createdUid     | -                 | String | -   |
+| itemId         | -                 | Number | -   |
 
-## Items
+## DailyItems
 
-日記の健康情報の記入項目を管理するテーブル
+日記の一日のなかで記入した項目を管理するテーブル
+
+| Attribute Name | Key Type | Type   | GSI |
+| -------------- | -------- | ------ | --- |
+| id             | PK       | Number | -   |
+| detailId       |          | Number | -   |
+| optionId       | -        | Number | -   |
+
+## DiaryItemDetails
+
+日記の健康情報の記入内容を管理するテーブル
 
 | Attribute Name | Key Type | Type   | GSI |
 | -------------- | -------- | ------ | --- |
 | id             | PK       | Number | -   |
 | name           | -        | String | -   |
 
-## Options
+## DiaryItemOptions
 
 日記の健康情報の選択肢を管理するテーブル
 
 | Attribute Name | Key Type | Type   | GSI |
 | -------------- | -------- | ------ | --- |
-| itemId         | PK       | String | -   |
-| id             | SK       | Number | -   |
+| id             | PK       | Number | -   |
+| itemId         |          | Number | -   |
 | name           | -        | String | -   |
 | level          | -        | Number | -   |
