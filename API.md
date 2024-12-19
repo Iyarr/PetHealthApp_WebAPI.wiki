@@ -185,10 +185,10 @@ UserDogs から関連するデータを削除する
 
 **リクエスト**:
 
-```typescript
+```json
 {
-  uid: "user_id",
-  dogId: "1"
+  "uid": "user_id",
+  "dogId": "1"
 }
 ```
 
@@ -353,7 +353,21 @@ option: 日記の記入項目ごとの選択肢
 **リクエスト**:
 
 ```json
-{}
+{
+  "memo?": "メモ",
+  "diaries?": [
+    {
+      "itemId": "0",
+      "optionId": "2",
+    }
+    ,
+    {
+      "itemId": "2",
+      "optionId": "3",
+    }
+    ...
+  ]
+}
 ```
 
 **レスポンス**:200
