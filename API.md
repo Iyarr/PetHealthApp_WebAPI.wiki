@@ -7,7 +7,8 @@
 
 ## dog
 
-アクセス権限があるリクエストなのかどうかを随時検証する
+- アクセス権限があるリクエストなのかどうかを随時検証する
+- POST メソッドではレスポンスに作成されたリソースの ID を返す
 
 ### GET /dog/:id
 
@@ -24,8 +25,8 @@
     "dog": {
       "id": "1",
       "name": "Pochi",
-      "gender": "male",
-      "size": "small",
+      "genderId": "0",
+      "sizeId": "2",
       "hostUid": "user_id"
     }
   }
@@ -47,14 +48,14 @@
     "dogs": [
       {
         "name": "Pochi",
-        "gender": "male",
-        "size": "small",
+        "genderId": "0",
+        "sizeId": "1",
         "hostUid": "user_id"
       },
       {
         "name": "Taro",
-        "gender": "female",
-        "size": "large",
+        "genderId": "1",
+        "sizeId": "2",
         "hostUid": "user_id"
       }
     ]
@@ -71,8 +72,8 @@
 ```json
 {
   "name": "Pochi",
-  "gender": "male",
-  "size": "small"
+  "genderId": "male",
+  "sizeId": "small"
 }
 ```
 
@@ -96,8 +97,8 @@
 ```json
 {
   "name": "Pochi",
-  "gender": "male",
-  "size": "small"
+  "genderId": "1",
+  "sizeId": "1"
 }
 ```
 
@@ -138,7 +139,20 @@ UserDogs から関連するデータを削除する
 {
   "message": "OK",
   "data": {
-    "dogs": ["dog_id1", "dog_id2"]
+    "dogs": [
+      {
+        "id": "1",
+        "name": "Pochi",
+        "genderId": "0",
+        "sizeId": "2"
+      },
+      {
+        "id": "2",
+        "name": "Taro",
+        "genderId": "1",
+        "sizeId": "0"
+      }
+    ]
   }
 }
 ```
@@ -171,10 +185,10 @@ UserDogs から関連するデータを削除する
 
 **リクエスト**:
 
-```json
+```typescript
 {
-  "uid": "user_id",
-  "dogId": "dog_id"
+  uid: "user_id",
+  dogId: "1"
 }
 ```
 
@@ -240,6 +254,9 @@ UserDogs から関連するデータを削除する
 
 ## Diaries
 
+item: 日記の記入項目
+option: 日記の記入項目ごとの選択肢
+
 ### GET /diaries
 
 **リクエスト**:
@@ -250,7 +267,19 @@ UserDogs から関連するデータを削除する
 {
   "message": "OK",
   "data": {
-    "diaries": []
+    "date": "2021-01-01",
+    "dogId": 1,
+    "diaries": [
+      {
+        "itemId": 1,
+        "optionId": 1
+      },
+      {
+        "itemId": 2,
+        "optionId": 3
+      },
+      ...
+    ]
   }
 }
 ```
@@ -265,7 +294,19 @@ UserDogs から関連するデータを削除する
 {
   "message": "OK",
   "data": {
-    "diaries": []
+    "date": "2021-01-01",
+    "dogId": 1,
+    "diaries": [
+      {
+        "itemId": 1,
+        "optionId": 1
+      },
+      {
+        "itemId": 2,
+        "optionId": 3
+      },
+      ...
+    ]
   }
 }
 ```
@@ -275,7 +316,28 @@ UserDogs から関連するデータを削除する
 **リクエスト**:
 
 ```json
-{}
+{
+  "date": "2021-01-01",
+  "dogId": "2",
+  "memo": "メモ",
+  "diaries": [
+    {
+      "itemId": "0",
+      "optionId": "0",
+    }
+    ,
+    {
+      "itemId": "1",
+      "optionId": "2",
+    }
+    ,
+    {
+      "itemId": "2",
+      "optionId": "1",
+    }
+    ...
+  ]
+}
 ```
 
 **レスポンス**:201
@@ -338,6 +400,6 @@ UserDogs から関連するデータを削除する
 }
 ```
 
-## **レスポンス**ヘッダー
+## 備考
 
-- **Content-Type**: application/json
+- サーバーではリクエストのパラメータ、ボディのデータ型は自動的に String 型に変換される
