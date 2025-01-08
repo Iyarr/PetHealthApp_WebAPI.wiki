@@ -299,18 +299,36 @@ option: 日記の記入項目ごとの選択肢
 {
   "message": "OK",
   "data": {
-    "date": "2021-01-01",
     "dogId": 1,
     "diaries": [
       {
-        "itemId": 1,
-        "optionId": 1
+        "date": "2021-01-01",
+        "items": [
+          {
+            "itemId": 1,
+            "optionId": 1
+          },
+          {
+            "itemId": 2,
+            "optionId": 3
+          },
+          ...
+        ]
       },
       {
-        "itemId": 2,
-        "optionId": 3
-      },
-      ...
+        "date": "2021-01-02",
+        "diaries": [
+          {
+            "itemId": 1,
+            "optionId": 1
+          },
+          {
+            "itemId": 2,
+            "optionId": 3
+          },
+          ...
+        ]
+      }
     ]
   }
 }
