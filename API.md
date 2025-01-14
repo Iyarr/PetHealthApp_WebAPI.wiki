@@ -137,7 +137,7 @@ UserDogs から関連するデータを削除する
 自ユーザーの通知一覧を取得する
 
 > 具体的にどういったデータが欲しいか決まっていないため未定
-> [https://github.com/Iyarr/PetHealthApp_WebAPI/discussions/102]
+> [記録](https://github.com/Iyarr/PetHealthApp_WebAPI/discussions/102)
 
 **リクエスト**:
 
