@@ -59,13 +59,13 @@ ID の列数を管理するテーブル
 
 日記を管理するテーブル
 
-| Attribute Name | Key Type          | Type   | GSI |
-| -------------- | ----------------- | ------ | --- |
-| dogId          | PK,PK(dogIdIndex) | Number | -   |
-| date           | SK                | String | -   |
-| memo           | -                 | String | -   |
-| createdUid     | -                 | String | -   |
-| itemId         | -                 | Number | -   |
+| Attribute Name | Key Type          | Type     | GSI |
+| -------------- | ----------------- | -------- | --- |
+| dogId          | PK,PK(dogIdIndex) | Number   | -   |
+| date           | SK                | String   | -   |
+| memo           | -                 | String   | -   |
+| createdUid     | -                 | String   | -   |
+| itemIds        | -                 | Number[] | -   |
 
 ## DailyItems
 
@@ -74,7 +74,7 @@ ID の列数を管理するテーブル
 | Attribute Name | Key Type | Type   | GSI |
 | -------------- | -------- | ------ | --- |
 | id             | PK       | Number | -   |
-| detailId       |          | Number | -   |
+| detailId       | SK       | Number | -   |
 | optionId       | -        | Number | -   |
 
 ## DiaryItemDetails

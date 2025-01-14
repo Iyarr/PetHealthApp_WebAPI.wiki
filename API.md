@@ -38,36 +38,6 @@
 }
 ```
 
-### GET /dog
-
-自身のアクセス権限のあるわんちゃんの情報をすべて取得する
-
-**リクエスト**：特になし
-
-**レスポンス**:200
-
-```json
-{
-  "message": "OK",
-  "data": {
-    "dogs": [
-      {
-        "name": "Pochi",
-        "genderId": "0",
-        "sizeId": "1",
-        "hostUid": "user_id"
-      },
-      {
-        "name": "Taro",
-        "genderId": "1",
-        "sizeId": "2",
-        "hostUid": "user_id"
-      }
-    ]
-  }
-}
-```
-
 ### POST /dog
 
 わんちゃんを登録する
